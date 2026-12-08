@@ -1,0 +1,358 @@
+@use "@europeana/style/scss/variables" as eu;
+@use "@europeana/style/scss/fonts";
+
+/* Europeana typography */
+:root {
+    --pf-v5-global--FontFamily--text: #{eu.$font-family-sans-serif};
+    --pf-v5-global--FontFamily--heading: #{eu.$font-family-ubuntu};
+}
+
+
+/* Europeana masthead */
+.pf-v5-c-masthead {
+    --pf-v5-c-masthead--BackgroundColor: #{eu.$white};
+    --pf-v5-c-masthead--Color: #{eu.$textcolor};
+
+    .pf-v5-c-button.pf-m-plain {
+        color: eu.$textcolor;
+    }
+
+    .pf-v5-c-menu-toggle {
+        color: eu.$textcolor;
+    }
+}
+
+/* Europeana sidebar */
+.pf-v5-c-page__sidebar {
+    --pf-v5-c-page__sidebar--BackgroundColor: #{eu.$white};
+}
+
+.pf-v5-c-page__sidebar .pf-v5-c-nav {
+    --pf-v5-c-nav__link--Color: #{eu.$textcolor};
+    --pf-v5-c-nav__link--BackgroundColor: #{eu.$white};
+    --pf-v5-c-nav__link--m-current--Color: #{eu.$innovationblue};
+    --pf-v5-c-nav__link--m-current--BackgroundColor: #{eu.$white};
+}
+
+/* Europeana content background */
+.pf-v5-c-page__main {
+    background-color: eu.$bodygrey;
+
+    .pf-v5-c-page__main-section {
+        background-color: transparent;
+    }
+}
+
+/* Europeana buttons */
+body[data-page-id="account"] {
+    .pf-v5-c-button {
+        &:is(.pf-m-primary, .pf-m-secondary, .pf-m-danger),
+        &#cancel-btn {
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+
+            &::after {
+                border-radius: inherit;
+            }
+        }
+    }
+
+    .pf-v5-c-button.pf-m-primary {
+        --pf-v5-c-button--m-primary--BackgroundColor: #0a72cc;
+    }
+
+    .pf-v5-c-button.pf-m-secondary,
+    .pf-v5-c-button#cancel-btn {
+        --pf-v5-c-button--BackgroundColor: #{eu.$white};
+        --pf-v5-c-button--Color: #0a72cc;
+
+        &::after {
+            border: 1px solid #0a72cc;
+        }
+    }
+
+    .pf-v5-c-button.pf-m-danger {
+        --pf-v5-c-button--m-danger--BackgroundColor: #cc0000;
+    }
+}
+
+/* Personal information page */
+body[data-page-id="account"] main:has(#save-btn) {
+    /* Personal information panel */
+    .pf-v5-c-page__main-section.pf-m-light {
+        box-sizing: border-box;
+        width: calc(100% - 3rem);
+        @media (max-width: 767px) {
+            width: calc(100% - 1.5rem);
+        }
+        max-width: 640px;
+        margin-inline: auto;
+        background-color: eu.$white;
+    }
+
+    .pf-v5-c-page__main-section:has([data-testid="page-heading"]) {
+        margin-top: 3rem;
+        @media (max-width: 767px) {
+            margin-top: 1.5rem;
+        }
+        border-radius: eu.$border-radius eu.$border-radius 0 0;
+        text-align: center;
+    }
+
+    .pf-v5-c-page__main-section:has(> form) {
+        border-radius: 0 0 eu.$border-radius eu.$border-radius;
+        flex-grow: 0;
+        margin-bottom: 3rem;
+    }
+
+    /* Personal information form layout */
+    .pf-v5-c-form.pf-m-horizontal {
+        .pf-v5-c-form__group:not(
+            :has(label[for="ageconfirm"], label[for="terms"])
+        ) {
+            display: block;
+        }
+
+        .pf-v5-c-form__group-label {
+            padding-top: 0;
+            padding-bottom: 0.5rem;
+        }
+    }
+
+    /* Hide registration consent declarations in the Account Console.
+     * Preserve the underlying React form state and attribute values.
+     */
+    .pf-v5-c-form__group:has(label[for="ageconfirm"]),
+    .pf-v5-c-form__group:has(label[for="terms"]) {
+        display: none;
+    }
+
+    /* Remove redundant jump navigation for a single attribute group */
+    .pf-v5-c-form:has(#save-btn)
+        > .pf-v5-l-grid:has(.pf-v5-c-jump-links):has(
+            > .pf-v5-l-grid__item > section:only-of-type > .pf-v5-c-form
+        ) {
+        > .pf-v5-l-grid__item {
+            grid-column: 1 / -1;
+        }
+
+        > .pf-v5-l-grid__item:has(.pf-v5-c-jump-links) {
+            display: none;
+        }
+    }
+
+
+    /* Europeana personal information form controls */
+    .pf-v5-c-form__label-text {
+        font-size: 0.875rem;
+        font-weight: 400;
+    }
+
+    .pf-v5-c-form-control {
+        --pf-v5-c-form-control--BackgroundColor: #{eu.$white};
+        --pf-v5-c-form-control--PaddingLeft: 1rem;
+        --pf-v5-c-form-control--PaddingRight: 1rem;
+
+        border-radius: 6px;
+
+        &::before {
+            border-radius: inherit;
+        }
+
+        &::after {
+            border-radius: 0 0 6px 6px;
+        }
+
+        &:not(:focus-within):not(:hover):not(.pf-m-error):not(.pf-m-warning):not(.pf-m-success):not(.pf-m-disabled) {
+            &::before,
+            &::after {
+                border-color: #4d4d4d;
+            }
+        }
+
+        > input {
+            min-height: 3rem;
+            font-size: 1rem;
+            font-weight: 400;
+        }
+    }
+
+    /* Europeana language selector */
+    [id="attributes.locale"].pf-v5-c-menu-toggle {
+        min-height: 3rem;
+        border-radius: 6px;
+        background-color: eu.$white;
+
+        &::before {
+            border-radius: inherit;
+        }
+
+        &::after {
+            border-radius: 0 0 6px 6px;
+        }
+
+        &:not(:focus-within):not(:hover):not(.pf-m-expanded):not(.pf-m-disabled) {
+            &::before,
+            &::after {
+                border-color: #4d4d4d;
+            }
+        }
+
+        .pf-v5-c-text-input-group__text-input {
+            padding-left: 1rem;
+            font-size: 1rem;
+            font-weight: 400;
+        }
+    }
+
+    /* Personal information section spacing */
+    .pf-v5-c-page__main-section:has([data-testid="page-heading"]) {
+        padding-bottom: 0;
+    }
+
+    .pf-v5-c-form > .pf-v5-l-grid > .pf-v5-l-grid__item {
+        > section:first-of-type {
+            margin-top: 0;
+
+            > .pf-v5-c-title {
+                margin-bottom: 1rem;
+            }
+        }
+    }
+
+    /* Europeana delete account control */
+    [data-testid="delete-account"] {
+        .pf-v5-c-expandable-section__toggle {
+            padding: 6px 12px;
+            border: 1px solid #cc0000;
+            border-radius: 4px;
+            background-color: eu.$white;
+            color: #cc0000;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+
+            &:hover,
+            &[aria-expanded="true"] {
+                background-color: #fff0f0;
+            }
+
+            &:focus-visible {
+                outline: 2px solid #cc0000;
+                outline-offset: 2px;
+            }
+        }
+
+        .pf-v5-c-expandable-section__toggle-icon,
+        .pf-v5-c-expandable-section__toggle-text {
+            color: inherit;
+        }
+    }
+
+    /* Personal information description */
+    .pf-v5-c-content:has([data-testid="page-heading"]) {
+        > p {
+            text-align: left;
+            white-space: pre-line;
+        }
+    }
+
+    /* Suppress the redundant heading for a single attribute group */
+    .pf-v5-c-form:has(#save-btn) {
+        > .pf-v5-l-grid > .pf-v5-l-grid__item {
+            > section:only-of-type > .pf-v5-c-title {
+                display: none;
+            }
+        }
+    }
+}
+
+/* Required fields are explained in the localised page description.
+ * Extend to all locales once their descriptions have been updated.
+ */
+html[lang="en"] body[data-page-id="account"] main:has(#save-btn) {
+    .pf-v5-c-form:has(#save-btn) {
+        .pf-v5-c-form__label-required {
+            display: none;
+        }
+    }
+}
+
+/* Europeana panels for non-profile account pages */
+body[data-page-id="account"] main:not(:has(#save-btn)) {
+    > .pf-v5-c-page__main-section.pf-m-light {
+        box-sizing: border-box;
+        width: calc(100% - 3rem);
+        @media (max-width: 767px) {
+            width: calc(100% - 1.5rem);
+        }
+        max-width: 960px;
+        margin-inline: auto;
+        background-color: eu.$white;
+        flex-grow: 0;
+    }
+
+    > .pf-v5-c-page__main-section:has([data-testid="page-heading"]) {
+        margin-top: 3rem;
+        @media (max-width: 767px) {
+            margin-top: 1.5rem;
+        }
+        border-radius: eu.$border-radius eu.$border-radius 0 0;
+    }
+
+    > .pf-v5-c-page__main-section.pf-m-light:last-child {
+        border-radius: 0 0 eu.$border-radius eu.$border-radius;
+        margin-bottom: 3rem;
+    }
+}
+
+/* Europeana masthead username dropdown */
+.pf-v5-c-masthead {
+    .pf-v5-c-menu-toggle:not(.pf-m-plain) {
+        background-color: eu.$white;
+        color: eu.$innovationblue;
+        border: 1px solid eu.$innovationblue;
+        border-radius: eu.$border-radius;
+        font-size: 0.875rem;
+        font-weight: 600;
+        padding: 6px 12px;
+        min-height: 35px;
+
+        &::before,
+        &::after {
+            border: none;
+        }
+
+        &:focus-visible {
+            outline: 2px solid eu.$innovationblue;
+            outline-offset: 3px;
+        }
+
+        &:hover,
+        &.pf-m-expanded {
+            background-color: eu.$innovationblue;
+            color: eu.$white;
+        }
+    }
+
+    /* Europeana mobile account menu */
+    .pf-v5-c-menu-toggle.pf-m-plain {
+        color: eu.$innovationblue;
+    }
+    /* Remove the decorative user avatar and its reserved space */
+    .pf-v5-c-toolbar__item:has(> .pf-v5-c-avatar) {
+        display: none;
+    }
+}
+
+/* Keep the referrer link and its icon together on narrow screens */
+body[data-page-id="account"] {
+    .pf-v5-c-masthead {
+        [data-testid="referrer-link"] {
+            white-space: nowrap;
+        }
+    }
+}

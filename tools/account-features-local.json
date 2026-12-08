@@ -1,0 +1,14 @@
+{
+  "isRegistrationEmailAsUsername": false,
+  "isEditUserNameAllowed": true,
+  "isInternationalizationEnabled": true,
+  "isLinkedAccountsEnabled": false,
+  "isMyResourcesEnabled": false,
+  "isViewOrganizationsEnabled": false,
+  "deleteAccountAllowed": true,
+  "updateEmailFeatureEnabled": true,
+  "updateEmailActionEnabled": false,
+  "isViewApplicationsEnabled": true,
+  "isViewGroupsEnabled": false,
+  "isOid4VciEnabled": false
+}

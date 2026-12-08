@@ -24,7 +24,7 @@ FROM quay.io/keycloak/keycloak:26.8.1 AS keycloak
 WORKDIR /opt/keycloak
 
 COPY --from=theme /opt/keycloak/themes/europeana ./themes/europeana
-COPY ./theme-v2 ./themes/europeana-v2
+COPY --from=theme /opt/keycloak/themes/europeana-v2 ./themes/europeana-v2
 COPY ./keycloak/keycloak.conf ./conf/
 
 RUN /opt/keycloak/bin/kc.sh build --http-relative-path=/auth

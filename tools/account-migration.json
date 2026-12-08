@@ -1,0 +1,101 @@
+{
+  "sourceTheme": "theme/account",
+  "targetTheme": "theme-v2/account",
+  "targetParent": "keycloak.v3",
+
+  "preserve": {
+    "accountSecuritySidebarTitle": "accountSecurity",
+    "applicationType": "applicationType",
+    "applicationsPageSubTitle": "applicationsIntroMessage",
+    "applicationsPageTitle": "applications",
+    "client": "client",
+    "confirmButton": "confirm",
+    "deleteAccountWarning": "deleteAccountWarning",
+    "description": "description",
+    "deviceActivitySidebarTitle": "deviceActivity",
+    "doDelete": "delete",
+    "firstName": "firstName",
+    "inUse": "inUse",
+    "internalApp": "internalApp",
+    "lastName": "lastName",
+    "logo": "logo",
+    "notInUse": "notInUse",
+    "offlineAccess": "offlineAccess",
+    "personalInfoSidebarTitle": "personalInfo",
+    "policy": "privacyPolicy",
+    "removeButton": "removeAccess",
+    "selectLocale": "selectALocale",
+    "signOutAllDevices": "signOutAllDevices",
+    "signOutAllDevicesWarning": "signOutAllDevicesWarning",
+    "signOutWarning": "signOutWarning",
+    "signedInDevices": "signedInDevices",
+    "signedInDevicesExplanation": "signedInDevicesExplanation",
+    "signingIn": "signingIn",
+    "signingInSubMessage": "signingInDescription",
+    "termsOfService": "termsOfService",
+    "thirdPartyApp": "thirdPartyApp",
+    "update": "update"
+  },
+
+  "prefer_native": {
+    "accessGrantedOn": "accessGrantedOn",
+    "applicationDetails": {
+        "target": "applicationDetails",
+        "fallback_template": "{legacy}: {{clientId}}",
+        "fallback_replace": {
+            "''": "'"
+        }
+    },
+    "basic-authentication": "basic-authentication",
+    "credentialCreatedAt": {
+        "target": "credentialCreatedAt",
+        "fallback_template": "<0>{legacy}</0> {{date}}."
+    },
+    "currentSession": "currentSession",
+    "expiresAt": "expires",
+    "lastAccessedOn": "lastAccessedOn",
+    "password": "password",
+    "startedAt": "started",
+    "status": "status"
+  },
+
+  "transform": {
+    "fullName": {
+      "target": "fullName",
+      "replace": {
+        "{0}": "{{givenName}}",
+        "{1}": "{{familyName}}"
+      }
+    },
+    "infoMessage": {
+        "target": "infoMessage",
+        "replace": {
+        "''": "'"
+        }
+    },
+    "removeModalMessage": {
+      "target": "removeModalMessage",
+      "replace": {
+        "{0}": "{{name}}"
+      }
+    }
+  },
+
+  "omit": {
+    "baseUrl": "No identified replacement",
+    "continue": "No identified replacement",
+    "loadingMessage": "No identified replacement",
+    "removeModalTitle": "Possibly consolidated into removeAccess",
+    "signingInSidebarTitle": "Superseded by signingIn, which is used for both the page heading and sidebar navigation in Keycloak 26.8.1 v3. Retain existing signingIn translations.",
+    "applicationName": "No translation reference found in v3 implementation",
+    "personalInfoHtmlTitle": "No translation reference found in v3 implementation",
+    "doSignIn": "No translation reference found in v3 implementation"
+  },
+
+  "english_overrides": {
+    "infoMessage": "By clicking 'Remove access', you will remove granted permissions of this application. This application will no longer use your information.",
+    "signOutAllDevices": "Log out all devices",
+    "signedInDevices": "Logged in devices",
+    "signingIn": "Logging in"
+  }
+}

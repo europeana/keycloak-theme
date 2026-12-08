@@ -44,4 +44,32 @@ const result = sass.renderSync({
 const loginCssPath = path.join(themePath, 'login/resources/css/login.css');
 fse.writeFileSync(loginCssPath, result.css);
 
+// Generate Account Console resources for the v2 theme
+const accountResourcesPath = path.resolve(
+  __dirname, '../theme-v2/account/resources'
+);
+
+const europeanaStylePath = path.dirname(
+  require.resolve('@europeana/style/package.json')
+);
+
+fse.ensureDirSync(path.join(accountResourcesPath, 'css'));
+
+fse.copySync(
+  path.join(europeanaStylePath, 'fonts'),
+  path.join(accountResourcesPath, 'fonts')
+);
+
+const accountResult = sass.renderSync({
+  file: path.join(scssPath, 'account-v2.scss'),
+  includePaths: [
+    path.resolve(__dirname, '../node_modules')
+  ]
+});
+
+fse.writeFileSync(
+  path.join(accountResourcesPath, 'css/account.css'),
+  accountResult.css
+);
+
 console.log('Done.');

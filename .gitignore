@@ -1,5 +1,7 @@
 # Generated resources
 /theme/login/resources
+/theme-v2/account/resources/css/account.css
+/theme-v2/account/resources/fonts/
 
 # Logs
 logs
@@ -119,3 +121,12 @@ dist
 .pnp.*
 .DS_Store
 /keycloak-themes-26.8.1.jar
+
+# Python translation tooling
+.venv/
+__pycache__/
+*.pyc
+
+# Local Keycloak reference artifacts
+/keycloak-account-ui.jar
+/keycloak-themes.jar
