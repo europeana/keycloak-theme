@@ -44,32 +44,39 @@ const result = sass.renderSync({
 const loginCssPath = path.join(themePath, 'login/resources/css/login.css');
 fse.writeFileSync(loginCssPath, result.css);
 
-// Generate Account Console resources for the v2 theme
-const accountResourcesPath = path.resolve(
-  __dirname, '../theme-v2/account/resources'
-);
-
+// Generate resources for the v2 themes
 const europeanaStylePath = path.dirname(
   require.resolve('@europeana/style/package.json')
 );
 
-fse.ensureDirSync(path.join(accountResourcesPath, 'css'));
+const v2Themes = ['account', 'login'];
 
-fse.copySync(
-  path.join(europeanaStylePath, 'fonts'),
-  path.join(accountResourcesPath, 'fonts')
-);
+for (const theme of v2Themes) {
+  const resourcesPath = path.resolve(
+    __dirname, `../theme-v2/${theme}/resources`
+  );
 
-const accountResult = sass.renderSync({
-  file: path.join(scssPath, 'account-v2.scss'),
-  includePaths: [
-    path.resolve(__dirname, '../node_modules')
-  ]
-});
+  fse.ensureDirSync(path.join(resourcesPath, 'css'));
 
-fse.writeFileSync(
-  path.join(accountResourcesPath, 'css/account.css'),
-  accountResult.css
-);
+  fse.copySync(
+    path.join(europeanaStylePath, 'fonts'),
+    path.join(resourcesPath, 'fonts')
+  );
+
+  const result = sass.renderSync({
+    file: path.join(scssPath, `${theme}-v2.scss`),
+    includePaths: [
+      path.resolve(__dirname, '../node_modules')
+    ]
+  });
+
+  fse.writeFileSync(
+    path.join(resourcesPath, `css/${theme}.css`),
+    result.css
+  );
+}
+
+// Generate localized authentication navigation labels
+require('./generate-auth-labels')();
 
 console.log('Done.');

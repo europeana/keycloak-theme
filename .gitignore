@@ -130,3 +130,10 @@ __pycache__/
 # Local Keycloak reference artifacts
 /keycloak-account-ui.jar
 /keycloak-themes.jar
+
+# Generated authentication navigation translations
+/theme-v2/login/resources/js/auth-labels.js
+
+# Generated Login theme resources
+/theme-v2/login/resources/css/login.css
+/theme-v2/login/resources/fonts/

@@ -356,3 +356,14 @@ body[data-page-id="account"] {
         }
     }
 }
+
+// Suppress PatternFly's horizontal navigation separators.
+// Preserve the vertical active-state indicator.
+body[data-page-id="account"] .pf-v5-c-nav {
+    --pf-v5-c-nav__item--before--BorderWidth: 0px;
+    --pf-v5-c-nav__link--before--BorderBottomWidth: 0px;
+    --pf-v5-c-nav__link--hover--before--BorderBottomWidth: 0px;
+    --pf-v5-c-nav__link--focus--before--BorderBottomWidth: 0px;
+    --pf-v5-c-nav__link--active--before--BorderBottomWidth: 0px;
+    --pf-v5-c-nav__link--m-current--before--BorderBottomWidth: 0px;
+}

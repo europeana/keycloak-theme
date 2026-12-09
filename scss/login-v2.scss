@@ -1,0 +1,413 @@
+@use "@europeana/style/scss/variables" as eu;
+@use "@europeana/style/scss/fonts";
+
+/* Europeana typography */
+:root {
+    --pf-v5-global--FontFamily--text: #{eu.$font-family-sans-serif};
+    --pf-v5-global--FontFamily--heading: #{eu.$font-family-ubuntu};
+}
+
+#kc-page-title {
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 36px;
+    color: #1a1a1a;
+}
+
+.pf-v5-c-form__label,
+.pf-v5-c-form__label-text {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    color: #1a1a1a;
+}
+
+/* Europeana page background */
+
+#keycloak-bg {
+    background: #eee;
+}
+
+/* Europeana logo and header */
+
+#kc-header {
+    display: flex;
+    justify-content: center;
+    background: #fff;
+    padding: 32px 0 0;
+    margin-bottom: 0;
+    margin-top: 0;
+    padding-bottom: 4.8px;
+    border-bottom: 2px solid #ededed;
+}
+
+#kc-header-wrapper {
+    font-size: 0;
+    width: 220px;
+    height: 37px;
+    margin-inline: auto;
+    background: url("../img/logo.svg") center / contain no-repeat;
+    margin-bottom: 16px;
+}
+
+/* Login container */
+
+.pf-v5-c-login {
+    align-items: flex-start;
+    padding-top: 60px;
+}
+
+.pf-v5-c-login__container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        "header"
+        "main";
+    width: 100%;
+    max-width: 640px;
+    margin-inline: auto;
+    margin-bottom: 0;
+    padding-inline: 0;
+    border-radius: 3.2px;
+    overflow: hidden;
+}
+
+.pf-v5-c-login__main {
+    width: 100%;
+    max-width: none;
+    box-shadow: none;
+    margin-bottom: 0;
+}
+
+/* Remove Keycloak's blue accent from the login panel */
+
+.pf-v5-c-login__main-header {
+    border-top: none;
+}
+
+/* Login form */
+
+#kc-form-login {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    column-gap: 16px;
+    row-gap: 0;
+}
+
+#kc-form-login .pf-v5-c-form__group-label {
+    padding-bottom: 0 !important;
+}
+
+#kc-form-login .pf-v5-c-form__label {
+    display: block;
+    line-height: 21px;
+    padding-bottom: 2px;
+}
+
+/*
+ * Allow the action buttons to share a row when their
+ * combined intrinsic widths fit the available space,
+ * and wrap naturally when they do not.
+ *
+ * These selectors depend on the element order in
+ * Keycloak's inherited login.ftl template.
+ */
+
+#kc-form-login > .pf-v5-c-form__group:first-child {
+    flex: 0 0 100%;
+    min-width: 0;
+    margin-bottom: 16px;
+}
+
+#kc-form-login > .pf-v5-c-form__group:nth-child(2) {
+    display: contents;
+
+    > .pf-v5-c-form__group-label,
+    > .pf-v5-c-input-group {
+        flex: 0 0 100%;
+        min-width: 0;
+    }
+
+    > .pf-v5-c-input-group {
+        margin-bottom: 16px;
+    }
+}
+
+#kc-form-login > .pf-v5-c-form__group:last-child {
+    flex: 0 1 auto;
+    max-width: 100%;
+    margin-left: auto;
+    margin-top: 12px;
+    align-self: flex-start;
+}
+
+#input-error-container-password:empty {
+    display: none;
+}
+
+/* Remember me and Forgot Password */
+
+#kc-form-login .pf-v5-c-form__helper-text {
+    flex: 0 1 auto;
+    max-width: 100%;
+    margin-top: 12px;
+}
+
+#kc-form-login .pf-v5-c-helper-text {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+/* Shared action button sizing */
+
+#kc-form-login .pf-v5-c-form__helper-text a,
+#kc-login {
+    height: auto;
+    min-height: 35px;
+    max-width: 100%;
+    padding: 6px 12px;
+    box-sizing: border-box;
+    white-space: normal;
+    text-align: center;
+}
+
+/* Forgot Password action */
+
+#kc-form-login .pf-v5-c-form__helper-text a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #0a72cc;
+    color: #0a72cc;
+    background-color: #fff;
+    border-radius: 4px;
+    text-decoration: none;
+
+    &:hover {
+        color: white;
+        background-color: #0a72cc;
+    }
+}
+
+/* Login action */
+
+#kc-form-login .pf-v5-c-form__actions {
+    padding-top: 0 !important;
+}
+
+#kc-login {
+    width: auto;
+
+    --pf-v5-c-button--m-primary--BackgroundColor: #0a72cc;
+    --pf-v5-c-button--BorderRadius: 4px;
+}
+/* Europeana login / registration navigation */
+
+body:is([data-page-id="login-login"], [data-page-id="login-register"]) #kc-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+body:is([data-page-id="login-login"], [data-page-id="login-register"]) #kc-header-wrapper {
+    width: 100%;
+    text-align: center;
+}
+
+#europeana-auth-tabs {
+    display: flex;
+    width: auto;
+    margin: 0;
+    gap: 16px;
+}
+
+.europeana-auth-tab {
+    flex: none;
+    padding: 8px 16px;
+    text-align: center;
+    text-decoration: none;
+    color: #4d4d4d;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 21px;
+    position: relative;
+
+    &.active {
+        color: #0a72cc;
+
+        &::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -7.2px;
+            border-bottom: 3px solid #0a72cc;
+        }
+    }
+
+    &:hover {
+        text-decoration: none;
+    }
+}
+
+/* The checkbox text already contains the complete statement. */
+body[data-page-id="login-register"] label[for="ageconfirm"].pf-v5-c-form__label,
+body[data-page-id="login-register"] label[for="terms"].pf-v5-c-form__label {
+    display: none;
+}
+
+/* Compact layout for registration consent checkboxes. */
+body[data-page-id="login-register"] .pf-v5-c-form__group:has(#ageconfirm-true),
+body[data-page-id="login-register"] .pf-v5-c-form__group:has(#terms-true) {
+    margin-block: 0;
+}
+
+/* Remove the unused heading containers. */
+body[data-page-id="login-register"] .pf-v5-c-form__group:has(#ageconfirm-true) > .pf-v5-c-form__group-label,
+body[data-page-id="login-register"] .pf-v5-c-form__group:has(#terms-true) > .pf-v5-c-form__group-label {
+    display: none;
+}
+
+/* Reduce spacing between the two consent checkboxes only. */
+body[data-page-id="login-register"] .pf-v5-c-form__group:has(#terms-true) {
+    margin-top: -16px;
+}
+
+/* Space between consent checkboxes and their text. */
+body[data-page-id="login-register"] label[for="ageconfirm-true"],
+body[data-page-id="login-register"] label[for="terms-true"] {
+    margin-left: 5px;
+}
+
+/* Align the registration submit button to the right */
+body[data-page-id="login-register"] #kc-form-buttons {
+    display: flex;
+    justify-content: flex-end;
+}
+
+body[data-page-id="login-register"] #kc-form-buttons input[type="submit"] {
+    width: auto;
+    flex: none;
+}
+
+/* Hide native return navigation only when custom tabs exist. */
+body[data-page-id="login-register"]:has(#europeana-auth-tabs) .pf-v5-c-login__main-footer-band {
+    display: none;
+}
+
+@media (max-width: 480px) {
+    body[data-page-id="login-register"] .pf-v5-c-login__main-header {
+        grid-template-columns: 1fr;
+    }
+
+    body[data-page-id="login-register"] .pf-v5-c-login__main-header-utilities {
+        width: 100%;
+    }
+}
+
+/* Compact language selector on the registration page */
+body[data-page-id="login-register"] .pf-v5-c-login__main-header-utilities {
+    width: 66%;
+    margin-left: auto;
+}
+
+/* Place the Join heading and language selector side by side */
+body[data-page-id="login-register"] .pf-v5-c-login__main-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Hide native registration navigation only when custom tabs exist. */
+body[data-page-id="login-login"]:has(#europeana-auth-tabs) #kc-info {
+    display: none;
+}
+
+/* Login and registration inherit the language selected in the portal
+   through the OpenID Connect ui_locales parameter. */
+body[data-page-id="login-login"] .pf-v5-c-login__main-header-utilities:has(#login-select-toggle),
+body[data-page-id="login-register"] .pf-v5-c-login__main-header-utilities:has(#login-select-toggle) {
+    display: none;
+}
+
+/* Preserve vertical space on narrow screens. */
+@media (max-width: 480px) {
+    .pf-v5-c-login {
+        padding-top: 16px;
+    }
+}
+
+/* Europeana action button typography */
+#kc-login,
+#kc-form-login .pf-v5-c-helper-text a {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 21px;
+    text-transform: uppercase;
+}
+
+/* Europeana Login and Join panel layout */
+body:is([data-page-id="login-login"], [data-page-id="login-register"]) {
+    .pf-v5-c-login__main-header {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 24px 24px 16px;
+    }
+
+    #kc-page-title {
+        grid-column: 1 / -1;
+        text-align: center;
+        width: 100%;
+    }
+
+    .pf-v5-c-login__main-body {
+        padding: 0 24px 24px;
+    }
+}
+
+/* Europeana form controls */
+.pf-v5-c-login {
+    .pf-v5-c-form-control {
+        --pf-v5-c-form-control--before--BorderTopColor: #ced4da;
+        --pf-v5-c-form-control--before--BorderRightColor: #ced4da;
+        --pf-v5-c-form-control--before--BorderLeftColor: #ced4da;
+        --pf-v5-c-form-control--after--BorderBottomColor: #ced4da;
+
+        border-radius: 4px;
+        min-height: 48px;
+
+        &::before,
+        &::after {
+            border-radius: inherit;
+        }
+
+        > input {
+            min-height: 48px;
+            border-radius: inherit;
+            color: #495057;
+            padding: 8px;
+        }
+    }
+
+    /* Integrate the password visibility button */
+    .pf-v5-c-input-group {
+        .pf-v5-c-form-control {
+            border-radius: 4px 0 0 4px;
+        }
+
+        .pf-v5-c-button.pf-m-control {
+            --pf-v5-c-button--m-control--after--BorderTopColor: #ced4da;
+            --pf-v5-c-button--m-control--after--BorderRightColor: #ced4da;
+            --pf-v5-c-button--m-control--after--BorderBottomColor: #ced4da;
+            --pf-v5-c-button--m-control--after--BorderLeftColor: #ced4da;
+            --pf-v5-c-button--m-control--BorderRadius: 0 4px 4px 0;
+
+            min-height: 48px;
+            &::after {
+                border-radius: 0 4px 4px 0;
+            }
+        }
+    }
+}
