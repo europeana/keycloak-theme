@@ -19,7 +19,7 @@ COPY --from=build /build/theme ./
 COPY --from=build /build/theme-v2 ../europeana-v2/
 
 
-FROM quay.io/keycloak/keycloak:26.8.1 AS keycloak
+FROM quay.io/keycloak/keycloak:26.8.2 AS keycloak
 
 WORKDIR /opt/keycloak
 
@@ -30,7 +30,7 @@ COPY ./keycloak/keycloak.conf ./conf/
 RUN /opt/keycloak/bin/kc.sh build --http-relative-path=/auth
 
 
-FROM quay.io/keycloak/keycloak:26.8.1
+FROM quay.io/keycloak/keycloak:26.8.2
 
 WORKDIR /opt/keycloak
 
