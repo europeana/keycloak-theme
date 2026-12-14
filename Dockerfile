@@ -37,7 +37,7 @@ WORKDIR /opt/keycloak
 COPY --from=keycloak /opt/keycloak ./
 COPY ./keycloak/europeana-realm.json ./data/import/
 
-HEALTHCHECK --start-period=5s --interval=5s --timeout=2s \
-  CMD curl -fs http://localhost:8080/auth/realms/europeana/account/ || exit 1
+HEALTHCHECK --start-period=120s --interval=10s --timeout=5s \
+  CMD ["bash", "-ec", "exec 3<>/dev/tcp/localhost/9000; printf 'GET /health/ready HTTP/1.0\\r\\nHost: localhost\\r\\n\\r\\n' >&3; grep -q '^HTTP/1\\.[01] 200' <&3"]
 
 CMD ["start", "--optimized", "--import-realm", "--spi-login-protocol-openid-connect-legacy-logout-redirect-uri=true"]
