@@ -149,15 +149,23 @@
 /* Remember me and Forgot Password */
 
 #kc-form-login .pf-v5-c-form__helper-text {
-    flex: 0 1 auto;
-    max-width: 100%;
-    margin-top: 12px;
+    display: contents;
 }
 
 #kc-form-login .pf-v5-c-helper-text {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
+    // Override PatternFly's pf-v5-u-display-flex utility.
+    display: contents !important;
+}
+
+#kc-form-login .pf-v5-c-helper-text > .pf-v5-c-check {
+    flex: 0 0 100%;
+    margin-top: 12px;
+}
+
+#kc-form-login .pf-v5-c-helper-text > .pf-v5-c-helper-text__item {
+    flex: 0 1 auto;
+    max-width: 100%;
+    margin-top: 12px;
 }
 
 /* Shared action button sizing */
