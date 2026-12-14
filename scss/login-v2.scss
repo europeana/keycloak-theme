@@ -419,3 +419,43 @@ body:is([data-page-id="login-login"], [data-page-id="login-register"]) {
         }
     }
 }
+
+/* Registration introduction */
+
+#europeana-register-intro {
+    text-align: center;
+    margin-bottom: 24px;
+
+    p + p {
+        margin-top: 16px;
+    }
+}
+
+/* Registration field descriptions */
+
+#kc-register-form .europeana-field-help,
+#kc-register-form #form-help-text-after-username {
+    font-size: 12px;
+    line-height: 18px;
+    color: #6c757d;
+    padding-left: 6px;
+}
+
+// Match the vertical spacing of the legacy registration form.
+#kc-register-form {
+    row-gap: 15px;
+}
+
+// Match the typography of the legacy consent fields.
+#kc-register-form label[for="ageconfirm-true"],
+#kc-register-form label[for="terms-true"] {
+    font-size: 14px;
+    line-height: 21px;
+}
+
+// Match the legacy registration button typography.
+#kc-register-form #kc-form-buttons .pf-v5-c-button {
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 14px;
+}

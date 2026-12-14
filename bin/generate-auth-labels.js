@@ -29,6 +29,24 @@ function readLabel(text, key) {
     return value;
 }
 
+function readHelpLink(text) {
+    const value = readLabel(text, 'accountSignupHelpLink');
+
+    const match = value.match(
+        /^([^<>]*)<a href="https:\/\/www\.europeana\.eu\/create-and-use-a-europeana-account" target="_blank">([^<>]+)<\/a>([^<>]*)$/
+    );
+
+    if (!match) {
+        throw new Error('Unsupported accountSignupHelpLink structure');
+    }
+
+    return {
+        before: match[1],
+        link: match[2],
+        after: match[3]
+    };
+}
+
 function generateAuthLabels() {
     const themePath = path.resolve(__dirname, '../theme-v2/login');
     const messagesPath = path.join(themePath, 'messages');
@@ -54,7 +72,12 @@ function generateAuthLabels() {
         try {
             labels[locale] = {
                 login: readLabel(text, 'doLogIn'),
-                join: readLabel(text, 'doRegister')
+                join: readLabel(text, 'doRegister'),
+                signup: readLabel(text, 'accountSignup'),
+                signupHelp: readHelpLink(text),
+                required: readLabel(text, 'req'),
+                passwordLabel: readLabel(text, 'passwordText'),
+                passwordHelp: readLabel(text, 'passwordDesc')
             };
 
             if (
