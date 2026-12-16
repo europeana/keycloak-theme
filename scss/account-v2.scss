@@ -4,7 +4,7 @@
 /* Europeana typography */
 :root {
     --pf-v5-global--FontFamily--text: #{eu.$font-family-sans-serif};
-    --pf-v5-global--FontFamily--heading: #{eu.$font-family-ubuntu};
+    --pf-v5-global--FontFamily--heading: #{eu.$font-family-sans-serif};
 }
 
 
@@ -32,6 +32,9 @@
     --pf-v5-c-nav__link--BackgroundColor: #{eu.$white};
     --pf-v5-c-nav__link--m-current--Color: #{eu.$innovationblue};
     --pf-v5-c-nav__link--m-current--BackgroundColor: #{eu.$white};
+    --pf-v5-c-nav__link--hover--BackgroundColor: transparent;
+    --pf-v5-c-nav__link--focus--BackgroundColor: transparent;
+    --pf-v5-c-nav__link--active--BackgroundColor: transparent;
 }
 
 /* Europeana content background */
@@ -94,7 +97,7 @@ body[data-page-id="account"] main:has(#save-btn) {
     }
 
     .pf-v5-c-page__main-section:has([data-testid="page-heading"]) {
-        margin-top: 3rem;
+        margin-top: 3.75rem;
         @media (max-width: 767px) {
             margin-top: 1.5rem;
         }
@@ -109,6 +112,12 @@ body[data-page-id="account"] main:has(#save-btn) {
     }
 
     /* Personal information form layout */
+
+    .pf-v5-c-form__actions {
+        display: flex;
+        justify-content: space-between;
+    }
+
     .pf-v5-c-form.pf-m-horizontal {
         .pf-v5-c-form__group:not(
             :has(label[for="ageconfirm"], label[for="terms"])
@@ -296,7 +305,7 @@ body[data-page-id="account"] main:not(:has(#save-btn)) {
     }
 
     > .pf-v5-c-page__main-section:has([data-testid="page-heading"]) {
-        margin-top: 3rem;
+        margin-top: 3.75rem;
         @media (max-width: 767px) {
             margin-top: 1.5rem;
         }
@@ -358,7 +367,6 @@ body[data-page-id="account"] {
 }
 
 // Suppress PatternFly's horizontal navigation separators.
-// Preserve the vertical active-state indicator.
 body[data-page-id="account"] .pf-v5-c-nav {
     --pf-v5-c-nav__item--before--BorderWidth: 0px;
     --pf-v5-c-nav__link--before--BorderBottomWidth: 0px;
@@ -366,4 +374,138 @@ body[data-page-id="account"] .pf-v5-c-nav {
     --pf-v5-c-nav__link--focus--before--BorderBottomWidth: 0px;
     --pf-v5-c-nav__link--active--before--BorderBottomWidth: 0px;
     --pf-v5-c-nav__link--m-current--before--BorderBottomWidth: 0px;
+}
+
+// Restore the Europeana sidebar navigation styling.
+.pf-v5-c-page__sidebar .pf-v5-c-nav {
+    .pf-v5-c-nav__item {
+        margin: 0 16px 16px;
+    }
+
+    .pf-v5-c-nav__subnav {
+        padding: 0;
+
+        .pf-v5-c-nav__item {
+            margin-bottom: 8px;
+        }
+    }
+
+    .pf-v5-c-nav__link {
+        width: fit-content;
+        max-width: 100%;
+        padding: 8px 16px;
+        font-size: 14px;
+        font-weight: 600;
+        color: eu.$mediumgrey;
+        text-decoration: none;
+    }
+
+    .pf-v5-c-nav__link[aria-current="page"] {
+        color: eu.$innovationblue;
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: auto 0 -0.45rem 0;
+            width: 100%;
+            height: 0;
+            border: none;
+            border-bottom: 3px solid eu.$innovationblue;
+        }
+    }
+}
+
+// Soften the page description and separate it from the heading.
+body[data-page-id="account"] {
+    [data-testid="page-heading"] + p {
+        color: eu.$mediumgrey;
+        margin-top: 24px;
+    }
+}
+
+// Match the original Europeana profile form spacing.
+body[data-page-id="account"] main:has(#save-btn) form .pf-v5-c-form {
+    row-gap: 20px;
+}
+
+// Consistent column alignment for the Applications list.
+@media (min-width: 768px) {
+    #applications-list {
+        .pf-v5-c-data-list__item-content {
+            display: grid;
+            grid-template-columns: minmax(0, 3fr) minmax(0, 1fr) minmax(0, 1fr);
+            column-gap: 16px;
+        }
+
+        .pf-v5-c-data-list__cell {
+            margin-right: 0;
+            grid-column: auto;
+
+            &:nth-child(4) {
+                grid-column: 1 / -1;
+
+                &:empty {
+                    display: none;
+                }
+            }
+        }
+    }
+}
+
+// Allow long application names and action labels to wrap.
+#applications-list {
+    .pf-v5-c-data-list__item-content {
+        min-width: 0;
+    }
+
+    #applications-list-header .pf-v5-c-data-list__cell {
+        hyphens: auto;
+    }
+
+    .pf-v5-c-data-list__cell {
+        min-width: 0;
+
+        > a.pf-v5-c-button,
+        > button.pf-v5-c-button {
+            max-width: 100%;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            text-align: left;
+        }
+
+        > button.pf-v5-c-button {
+            hyphens: auto;
+        }
+    }
+}
+
+// Simplify the Applications list on narrow screens.
+@media (max-width: 767px) {
+    #applications-list {
+        #applications-list-header {
+            display: none;
+        }
+
+        .pf-v5-c-data-list__item-row {
+            align-items: flex-start !important;
+            padding-bottom: 16px;
+        }
+
+        .pf-v5-c-data-list__item-control {
+            padding-top: 8px;
+        }
+
+        .pf-v5-c-data-list__expandable-content {
+            padding-left: 32px !important;
+        }
+
+        .pf-v5-c-data-list__cell {
+            padding-top: 4px;
+            padding-bottom: 0;
+
+            &:empty {
+                display: none;
+            }
+        }
+    }
 }
